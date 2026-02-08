@@ -1,0 +1,452 @@
+/* =========================
+   🌐 GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #222;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =========================
+   🎬 INTRO
+========================= */
+.intro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.2rem;
+}
+
+.line {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+  margin: 8px 0;
+}
+
+.line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.start-btn {
+  margin-top: 30px;
+  padding: 14px 36px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: #ff5e7e;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+.start-btn.show {
+  opacity: 1;
+}
+
+/* =========================
+   📸 STORY
+========================= */
+.story {
+  padding: 100px 10%;
+}
+
+.story-block {
+  display: flex;
+  align-items: center;
+  margin: 120px 0;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.story-block.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-block.left {
+  flex-direction: row;
+}
+
+.story-block.right {
+  flex-direction: row-reverse;
+}
+
+/* =========================
+   🔁 MIRROR RIGHT STORY BLOCK
+========================= */
+
+/* Reverse inner layout */
+.story-block.right .content-row {
+  flex-direction: row-reverse;
+}
+
+/* Adjust spacing for text on right blocks */
+.story-block.right .text {
+  margin: 0 40px 0 0;
+  text-align: left;
+}
+
+/* Move GIF to opposite side */
+.story-block.right .gif {
+  right: auto;
+  left: 20px;
+}
+
+/* Adjust image-wrap padding for right block */
+.story-block.right .image-wrap {
+  padding-right: 0;
+  padding-left: 380px;
+}
+
+.memory-poem {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #333;
+  max-width: 420px;
+}
+
+.thank-you-text {
+  margin-top: 24px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  line-height: 1.6;
+  color: #7a1f3d;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+.thank-you-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.content-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.story-text {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+  color: red;
+  max-width: 420px;
+}
+
+.story-text span {
+  display: block;
+}
+
+.story-text .big {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.story-text .medium {
+  font-size: 1.4rem;
+  margin-top: 6px;
+}
+
+.story-text .small {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+.image-wrap {
+  position: relative;
+  padding-right: 380px;
+}
+
+.main-img {
+  width: 280px;        /* fixed width */
+  height: 360px;       /* fixed height */
+  object-fit: cover;   /* no distortion */
+  border-radius: 20px;
+  display: block;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.story-intro {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #7a1f3d;
+
+  margin: 120px auto 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+/* When visible */
+.story-intro.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* GIF */
+.gif {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%) scale(0.7);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.story-block.show .gif {
+  opacity: 1;
+}
+
+/* Text */
+.text {
+  margin: 0 40px;
+}
+
+.text span {
+  display: block;
+}
+
+.big {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.medium {
+  font-size: 1.4rem;
+  margin-top: 6px;
+}
+
+.small {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* =========================
+   📖 MEMORY STACK (CLICK BASED)
+========================= */
+.memory-stack {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.stack-container {
+  position: relative;
+  width: 700px;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stack-img {
+  position: absolute;
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.7s ease;
+}
+
+/* Center */
+.stack-img.center {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 3;
+}
+
+/* Left */
+.stack-img.left {
+  opacity: 0.6;
+  transform: translateX(-180px) scale(0.9);
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Right */
+.stack-img.right {
+  opacity: 0.6;
+  transform: translateX(180px) scale(0.9);
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Hidden */
+.stack-img.hidden {
+  opacity: 0;
+  transform: scale(0.7);
+  z-index: 1;
+}
+
+/* =========================
+   ❓ FINAL QUESTION
+========================= */
+.final-question {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+/* Step 1 */
+.pre-question {
+  font-size: 1.6rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+/* Step 2 */
+.main-question {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #ff2f6d;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+/* Step 3 */
+.proposal-gif {
+  width: 220px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Reveal states */
+.final-question.show-pre .pre-question {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-question.show-main .main-question {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-question.show-gif .proposal-gif {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================
+   🎈 BALLOONS
+========================= */
+.balloon {
+  position: fixed;
+  bottom: -200px;
+  width: 90px;
+  height: 120px;
+  border-radius: 50%;
+  background: #ff5e7e;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  z-index: 9999;
+
+  --kick-x: 0px;
+  --kick-y: 0px;
+  transform: translate(var(--kick-x), var(--kick-y));
+  transition: transform 0.35s ease-out;
+
+  animation: floatUp linear infinite;
+}
+
+.balloon.no {
+  background: #ff8fa3;
+}
+
+.balloon.kicked {
+  transform: translate(var(--kick-x), var(--kick-y));
+}
+
+@keyframes floatUp {
+  from { bottom: -100px; }
+  to   { bottom: 120vh; }
+}
+
+/* =========================
+   ❤️ HEARTS
+========================= */
+.heart {
+  position: fixed;
+  bottom: 0;
+  font-size: 24px;
+  animation: heartUp 3s ease forwards;
+}
+
+@keyframes heartUp {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* =========================
+   📱 MOBILE
+========================= */
+@media (max-width: 768px) {
+  .stack-container {
+    width: 100%;
+  }
+
+  .stack-img {
+    width: 180px;
+    height: 250px;
+  }
+
+  .gif {
+    right: 50%;
+    transform: translate(50%, -50%) scale(0.6);
+  }
+}
+
+.story-text {
+  color: red !important;
+  font-family: 'Playfair Display', serif !important;
+}
